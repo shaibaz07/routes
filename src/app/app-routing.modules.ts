@@ -5,6 +5,7 @@ import { HomeDashboardComponent } from "./component/home-dashboard/home-dashboar
 import { UserDashboardComponent } from "./component/user-dashboard/user-dashboard.component";
 import { FairsDashboardComponent } from "./component/fairs-dashboard/fairs-dashboard.component";
 import { NgControlStatus } from "@angular/forms";
+import { SignUpComponent } from "./component/sign-up/sign-up.component";
 
 
 
@@ -30,6 +31,10 @@ const routes: Routes =[
   {
     path: 'fairs',
     component: FairsDashboardComponent
+  },
+  {
+    path: 'signUp',
+    component: SignUpComponent
   }
 
 

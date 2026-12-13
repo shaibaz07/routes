@@ -9,6 +9,8 @@ import { FairsDashboardComponent } from './component/fairs-dashboard/fairs-dashb
 import { RouterModule } from '@angular/router';
 import { AppRoutingModule } from './app-routing.modules';
 import { NavbarComponent } from './component/navbar/navbar.component';
+import { SignUpComponent } from './component/sign-up/sign-up.component';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -18,14 +20,17 @@ import { NavbarComponent } from './component/navbar/navbar.component';
     UserDashboardComponent,
     ProductDashboardComponent,
     FairsDashboardComponent,
-    NavbarComponent
+    NavbarComponent,
+    SignUpComponent
   ],
   imports: [
     BrowserModule,
     RouterModule,
-    AppRoutingModule
+    AppRoutingModule,
+    ReactiveFormsModule
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
+

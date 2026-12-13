@@ -1,0 +1,84 @@
+<div class="row">
+    <div class="col-md-4">
+        <div class="card mt-5 bg-light">
+            <div class="card-body">
+                
+                <strong class="text-info">
+            Sign Up for the best experience
+
+                </strong>
+            <p >Enter your valid details...</p>
+
+
+                <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+
+                    <div class="form-group mt-4">
+                        <label for="username"><strong>UserName*</strong></label>
+                        <input type="text" name="username" formControlName="username" class="form-control" id="username">
+
+                        <strong class="text-danger" *ngIf="f['username'].touched && f['username'].hasError('required')">
+                            username is required field.
+                        </strong>
+                        <strong class="text-danger" *ngIf="f['username'].dirty && f['username'].hasError('minlength')">
+                            Actual length of username is {{f['username'].errors?.['minlength'].actualLength}} and
+                            required min-length is {{f['username'].errors?.['minlength'].requiredLength}}
+                        </strong>
+
+                        <strong class="text-danger" *ngIf="f['username'].dirty && f['username'].hasError('maxlength')">
+                            Actual length of username is {{f['username'].errors?.['maxlength'].actualLength}} and
+                            required max-length is {{f['username'].errors?.['maxlength'].requiredLength}}
+                        </strong>
+
+                        
+                        <strong class="text-danger" *ngIf="f['username'].dirty && f['username'].hasError('pattern')">
+                            Invalid username pattern..
+                        </strong>
+
+
+
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><strong>Email*</strong></label>
+                        <input type="text" name="email" formControlName="email" class="form-control" id="email">
+
+                        <strong class="text-danger" *ngIf="f['email'].touched && f['email'].hasError('required')">Email
+                            is required field..</strong>
+
+                        <strong class="text-danger" *ngIf="f['email'].dirty && f['email'].hasError('pattern')">
+                            Invalid email..
+                        </strong>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="empId"><strong>Emp Id</strong></label>
+                        <input type="text" placeholder="E123" name="empId" formControlName="empId" class="form-control" id="empId">
+
+                        <strong class="text-danger" *ngIf="f['empId'].touched && f['empId'].hasError('required')">
+                            EmpId is required field..
+                        </strong>
+
+                        <strong class="text-danger" *ngIf="f['empId'].dirty && f['empId'].hasError('invalidEmpId')">
+                            {{f['empId'].errors?.['invalidEmpId']}}
+                        </strong>
+                    </div>
+
+
+
+                    <button type="submit" class="btn btn-primary btn-sm btn-block">Sign Up</button>
+
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="card mt-5 p-3" *ngIf="submittedData">
+  <h5 class="text-success">Submitted Details</h5>
+  <p><strong>UserName:</strong> {{ submittedData.username }}</p>
+  <p><strong>Email:</strong> {{ submittedData.email }}</p>
+  <p><strong>Emp Id:</strong> {{ submittedData.empId }}</p>
+</div>
