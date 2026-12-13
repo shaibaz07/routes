@@ -73,12 +73,14 @@
             </div>
         </div>
     </div>
-</div>
-
-
-<div class="card mt-5 p-3" *ngIf="submittedData">
+    <div class="col-md-6">
+        <div class="card mt-5 p-3" *ngIf="submittedData">
   <h5 class="text-success">Submitted Details</h5>
   <p><strong>UserName:</strong> {{ submittedData.username }}</p>
   <p><strong>Email:</strong> {{ submittedData.email }}</p>
   <p><strong>Emp Id:</strong> {{ submittedData.empId }}</p>
 </div>
+    </div>
+</div>
+
+
